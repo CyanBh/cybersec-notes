@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+  
+  /* Modern Color Palette */
+  --bg-main: #f4f7f9;
+  --bg-surface: #ffffff;
+  --bg-secondary: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #94a3b8;
+  
+  --primary: #2563eb;
+  --primary-light: #eff6ff;
+  --border-light: #e2e8f0;
+  --border-focus: #cbd5e1;
+  
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+/* Banner Image */
+.hero-banner {
+  width: 100%;
+  height: 200px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+.logo-box {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.logo-box svg {
+  width: 28px;
+  height: 28px;
+  stroke: var(--primary);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.topbar-text h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+.topbar-text p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+/* Tabs */
+.tabrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 2rem;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 6px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+}
+.tabrow button {
+  flex: 1 1 auto;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+.tabrow button:hover { background: var(--bg-secondary); color: var(--text-primary); }
+.tabrow button.active {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel { display: none; animation: fadeIn 0.4s ease-out; }
+.panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Modules */
+.mod-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 30px;
+  margin-bottom: 1rem;
+  letter-spacing: 0.3px;
+  box-shadow: var(--shadow-sm);
+}
+.mod-label svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Grids */
+.grid { display: grid; gap: 16px; margin-bottom: 2rem; }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.full { grid-column: 1 / -1; }
+
+/* Cards */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.card:hover {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+.card.open { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.card-head { display: flex; align-items: center; gap: 14px; padding: 16px; }
+.icon-chip {
+  width: 40px; height: 40px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.icon-chip svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.card-meta { flex: 1; min-width: 0; }
+.card-title { font-size: 15px; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+.card-sub { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
+.chevron { width: 20px; height: 20px; stroke: var(--text-tertiary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; transition: transform 0.3s ease; }
+.card.open .chevron { transform: rotate(180deg); stroke: var(--primary); }
+
+.card-body { display: none; padding: 0 16px 16px; }
+.card.open .card-body { display: block; animation: fadeIn 0.3s ease; }
+.card-body p { font-size: 14px; color: var(--text-secondary); margin-top: 12px; }
+.card-body ul { padding-left: 1.5em; margin-top: 10px; }
+.card-body li { font-size: 14px; color: var(--text-secondary); margin-bottom: 6px; }
+.card-body strong { color: var(--text-primary); font-weight: 600; }
+
+.ex { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 12px 14px; margin-top: 12px; font-size: 13px; color: var(--text-secondary); font-family: var(--font-mono); border-left: 3px solid var(--border-focus); }
+.ex strong { color: var(--text-primary); font-family: var(--font-sans); }
+
+.tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 12px; padding: 4px 10px; border-radius: 20px; font-weight: 500; font-family: var(--font-sans); }
+.tb { background: #eff6ff; color: #1e40af; }
+.tt { background: #ecfdf5; color: #065f46; }
+.tr { background: #fef2f2; color: #991b1b; }
+.ta { background: #fffbeb; color: #92400e; }
+.tp { background: #f5f3ff; color: #5b21b6; }
+.tc { background: #fff1f2; color: #9f1239; }
+
+/* Q&A Section */
+.qa-wrap { display: flex; flex-direction: column; gap: 14px; }
+.qa { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition); box-shadow: var(--shadow-sm); }
+.qa:hover { border-color: var(--border-focus); }
+.qa.open { border-color: var(--primary); }
+.qa-head { display: flex; align-items: center; gap: 14px; padding: 16px; cursor: pointer; transition: background 0.2s; }
+.qa-head:hover { background: var(--bg-secondary); }
+.qnum { font-size: 12px; font-weight: 600; font-family: var(--font-mono); padding: 4px 10px; border-radius: var(--radius-md); background: var(--primary-light); color: var(--primary); }
+.qtxt { font-size: 15px; font-weight: 600; color: var(--text-primary); flex: 1; line-height: 1.4; }
+.mpill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px; background: #fef3c7; color: #92400e; margin-left: 8px; vertical-align: middle; font-family: var(--font-mono); font-weight: 600;}
+.qa-body { display: none; padding: 0 16px 20px; }
+.qa.open .qa-body { display: block; animation: fadeIn 0.3s; border-top: 1px solid var(--border-light); margin-top: 4px; padding-top: 16px;}
+.qa-body p { font-size: 14px; color: var(--text-secondary); margin-bottom: 10px; }
+.qa-body ul { padding-left: 1.5em; margin-bottom: 10px; }
+.qa-body li { font-size: 14px; color: var(--text-secondary); margin-bottom: 6px; }
+.qa-body strong { color: var(--text-primary); font-weight: 600; }
+
+.fc-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Makes cards wider */
+  gap: 16px; 
+  perspective: 1000px; 
+}
+/* Custom Scrollbar for the flashcard row */
+.fc-grid::-webkit-scrollbar { 
+  height: 8px; 
+}
+.fc-grid::-webkit-scrollbar-track { 
+  background: var(--color-background-secondary); 
+  border-radius: 10px; 
+}
+.fc-grid::-webkit-scrollbar-thumb { 
+  background: var(--color-border-tertiary); 
+  border-radius: 10px; 
+}
+.fc-grid::-webkit-scrollbar-thumb:hover { 
+  background: var(--color-text-tertiary); 
+}
+.fc { 
+  flex: 0 0 340px; /* Forces the cards to stay exactly 340px wide */
+  height: 240px; /* Increases the height (was originally 148px) */
+  scroll-snap-align: start; /* Tells the browser where to snap the card */
+  cursor: pointer; 
+  background: transparent; 
+}
+.fc-inner { width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; position: relative; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.fc:hover .fc-inner { box-shadow: var(--shadow-hover); }
+.fc.flip .fc-inner { transform: rotateY(180deg); }
+.fc-f, .fc-b { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--border-light); }
+.fc-f { background: var(--bg-surface); align-items: center; text-align: center; }
+
+/*.fc-b { transform: rotateY(180deg); overflow-y: auto; } /* Allow scrolling inside back card if text gets too long */
+.fc-b { 
+  transform: rotateY(180deg); 
+  overflow-y: auto; /* Allows vertical scrolling inside the card */
+}
+
+/* Optional: slim scrollbar for the inside of the card */
+.fc-b::-webkit-scrollbar { width: 4px; }
+.fc-b::-webkit-scrollbar-thumb { background: var(--border-focus); border-radius: 4px; }
+.fc-b::-webkit-scrollbar { width: 4px; }
+.fc-b::-webkit-scrollbar-thumb { background: var(--border-focus); border-radius: 4px; }
+.fc-badge { font-size: 11px; font-weight: 600; font-family: var(--font-mono); padding: 4px 10px; border-radius: 20px; position: absolute; top: 12px; left: 12px; }
+.fc-term { font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+.fc-hint { font-size: 11px; color: var(--text-tertiary); margin-top: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;}
+.fc-def { font-size: 13.5px; color: var(--text-primary); line-height: 1.5; font-weight: 500; }
+.fc-ex { font-size: 12px; color: var(--text-secondary); margin-top: 10px; font-family: var(--font-mono); background: rgba(255,255,255,0.6); padding: 8px; border-radius: var(--radius-sm); line-height: 1.4; border-left: 2px solid currentColor;}
+
+/* Tips */
+.tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.tip { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); transition: var(--transition); }
+.tip:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--border-focus); }
+.tip-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-light); }
+.tip-head svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tip h4 { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.tip p, .tip li { font-size: 14px; color: var(--text-secondary); margin-bottom: 6px; }
+.tip ul { padding-left: 1.5em; margin-top: 8px; }
+
+/* Prompt Strip */
+.prompt-strip { margin-top: 2rem; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md); }
+.prompt-strip p { font-size: 15px; color: var(--text-secondary); margin-bottom: 16px; }
+.prompt-strip strong { color: var(--text-primary); font-weight: 600; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.prompt-strip button { font-family: var(--font-sans); font-size: 13px; font-weight: 500; background: var(--bg-secondary); border: 1px solid var(--border-focus); color: var(--text-primary); padding: 8px 14px; border-radius: var(--radius-md); cursor: pointer; transition: var(--transition); }
+.prompt-strip button:hover { background: var(--primary); color: white; border-color: var(--primary); transform: translateY(-1px); }
+
+.section-divider { margin: 2rem 0; height: 1px; background: var(--border-light); border: none; }
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .wrap { padding: 1rem; }
+  .topbar { flex-direction: column; align-items: flex-start; text-align: left; }
+  .tabrow button { flex: 1 1 45%; text-align: center; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .hero-banner { height: 140px; }
+  .fc { flex: 0 0 280px; } /* Slightly narrower cards on mobile */
+}
+</style>
+</head>
+<body>
+
+<h2 class="sr-only">Cybersecurity complete study guide — all 5 modules, 16-mark Q&A, flashcards, and exam tips</h2>
+
+<div class="wrap">
+
+<img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80" alt="Cybersecurity Concept" class="hero-banner">
+
+<div class="topbar">
+  <div class="logo-box">
+    <svg viewBox="0 0 24 24"><path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.35C16.5 22.15 20 17.25 20 12V6L12 2z"/><path d="M9 12l2 2 4-4"/></svg>
+  </div>
+  <div class="topbar-text">
+    <h1>Cybersecurity — complete study guide</h1>
+    <p>5 modules · 16-mark model answers · key term flashcards · exam strategy</p>
+  </div>
+</div>
+
+<div class="tabrow" role="tablist">
+  <button onclick="sw('mod')" role="tab">Modules I–V</button>
+  <button onclick="sw('qa')" role="tab">16-mark Q&A</button>
+  <button class="active" onclick="sw('fc')" role="tab">Flashcards</button>
+  <button onclick="sw('tips')" role="tab">Exam tips</button>
+</div>
+
+<div class="panel" id="p-mod">
+
+<div class="mod-label" style="background:#eff6ff;color:#1e40af">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/></svg>
+  Module I — Introduction to cyberspace
+</div>
+
+<div class="grid grid-2">
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#eff6ff;color:#2563eb"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+    <div class="card-meta"><div class="card-title">Netizen &amp; cyberspace role</div><div class="card-sub">Digital citizenship online</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p>A <strong>netizen</strong> (network + citizen) is anyone who actively participates in the digital world — creating, consuming, communicating, and transacting online.</p>
+    <p><strong>Roles in cyberspace:</strong></p>
+    <ul>
+      <li><strong>Content creator</strong> — blogs, videos, social media posts.</li>
+      <li><strong>Consumer</strong> — e-commerce, streaming, online banking.</li>
+      <li><strong>Communicator</strong> — email, messaging, video calls.</li>
+      <li><strong>Civic participant</strong> — e-governance, petitions, open-source contributions.</li>
+      <li><strong>Educator/Learner</strong> — MOOCs, e-learning, digital libraries.</li>
+    </ul>
+    <p><strong>Responsibilities:</strong> Following netiquette, protecting one's digital footprint, avoiding the spread of misinformation, reporting cybercrime, respecting intellectual property, and practising safe browsing.</p>
+    <div class="ex"><strong>Risks for netizens:</strong> oversharing personal data, falling for phishing, engaging with fake news, and identity theft.</div>
+    <div class="tags"><span class="tag tb">Digital footprint</span><span class="tag tb">Online identity</span><span class="tag tb">Netiquette</span><span class="tag tb">Cyberspace</span></div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#fef2f2;color:#dc2626"><svg viewBox="0 0 24 24"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg></div>
+    <div class="card-meta"><div class="card-title">Types of malware</div><div class="card-sub">Viruses, worms, trojans &amp; more</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p><strong>Malware</strong> (malicious software) is any program designed to harm, exploit, or gain unauthorized access to systems.</p>
+    <ul>
+      <li><strong>Virus</strong> — attaches to files; spreads on execution. Example: ILOVEYOU worm-virus (2000), 50M+ computers.</li>
+      <li><strong>Worm</strong> — self-replicates across networks without a host file. Example: WannaCry (2017).</li>
+      <li><strong>Trojan</strong> — disguises as legitimate software. Example: Zeus banking trojan.</li>
+      <li><strong>Spyware</strong> — secretly monitors activity, captures keystrokes. Example: FinFisher.</li>
+      <li><strong>Adware</strong> — shows unwanted ads, may include spyware. Example: Fireball (250M devices).</li>
+      <li><strong>Rootkit</strong> — hides malware deep in the OS. Example: Sony BMG rootkit (2005).</li>
+      <li><strong>Fileless malware</strong> — lives in RAM/registry; leaves no disk trace. Example: PowerShell-based attacks.</li>
+      <li><strong>Keylogger</strong> — records every keystroke to steal passwords. Example: Olympic Vision keylogger.</li>
+    </ul>
+    <p><strong>Propagation methods:</strong> email attachments, malicious downloads, drive-by downloads, USB drives, software vulnerabilities.</p>
+    <div class="ex"><strong>Defence:</strong> updated antivirus, EDR tools, patch management, sandboxing suspicious files.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#fff1f2;color:#e11d48"><svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg></div>
+    <div class="card-meta"><div class="card-title">Phishing &amp; spoofing</div><div class="card-sub">Deception-based social engineering</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p><strong>Phishing</strong> — mass deceptive emails/sites tricking users into revealing credentials or installing malware.</p>
+    <p><strong>Phishing variants:</strong></p>
+    <ul>
+      <li><strong>Spear phishing</strong> — targeted at a specific individual using personal details.</li>
+      <li><strong>Whaling</strong> — spear phishing targeting C-level executives.</li>
+      <li><strong>Vishing</strong> — voice calls impersonating banks or support teams.</li>
+      <li><strong>Smishing</strong> — phishing via SMS (e.g., fake delivery alerts).</li>
+      <li><strong>Pharming</strong> — redirects users to fake websites even with correct URLs via DNS poisoning.</li>
+    </ul>
+    <div class="ex"><strong>Example:</strong> "Your SBI account has been suspended. Click here to verify." — fake login page clones the bank site exactly.</div>
+    <p style="margin-top:8px"><strong>Spoofing</strong> — forging the apparent source of communication to appear trusted.</p>
+    <ul>
+      <li><strong>Email spoofing</strong> — From: field set to CEO's address.</li>
+      <li><strong>IP spoofing</strong> — packets sent with forged source IP.</li>
+      <li><strong>Caller ID spoofing</strong> — fake bank number displayed.</li>
+      <li><strong>DNS spoofing</strong> — corrupts DNS cache to redirect traffic.</li>
+    </ul>
+    <div class="ex"><strong>Example:</strong> Email from "ceo@comp4ny.com" (digit 4 instead of letter a) requesting urgent wire transfer — Business Email Compromise (BEC).</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#ecfdf5;color:#059669"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v3m0 0-4.5 5.5M12 11l4.5 5.5"/></svg></div>
+    <div class="card-meta"><div class="card-title">Botnets &amp; their impact</div><div class="card-sub">Zombie network attacks</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p>A <strong>botnet</strong> is a collection of internet-connected devices infected with malware and remotely controlled by an attacker through a Command &amp; Control (C&amp;C) server — all without the device owners' knowledge.</p>
+    <p><strong>How botnets form:</strong> malware infects a device → connects to C&amp;C → awaits instructions → joins the bot army.</p>
+    <p><strong>Uses of botnets:</strong></p>
+    <ul>
+      <li><strong>DDoS attacks</strong> — overwhelm a target server with traffic. Example: Mirai (2016) knocked out Dyn DNS, taking Twitter, Netflix offline.</li>
+      <li><strong>Spam campaigns</strong> — send millions of phishing/spam emails per day.</li>
+      <li><strong>Credential stuffing</strong> — automated login attempts with stolen passwords.</li>
+      <li><strong>Cryptojacking</strong> — mine cryptocurrency on victims' machines silently.</li>
+      <li><strong>Click fraud</strong> — generate fake ad clicks for revenue.</li>
+      <li><strong>Data theft</strong> — exfiltrate personal information at scale.</li>
+    </ul>
+    <div class="ex"><strong>Notable botnets:</strong> Mirai (600K+ IoT devices) · Emotet (banking malware loader) · Zeus (financial credential theft) · Necurs (largest spam botnet — 9M bots)</div>
+    <p><strong>Defence:</strong> network monitoring, ISP-level blocking, regular firmware updates for IoT devices, ISP sinkholing.</p>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#f5f3ff;color:#6d28d9"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+    <div class="card-meta"><div class="card-title">Hackers &amp; types</div><div class="card-sub">White, grey, and black hats</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p>A <strong>hacker</strong> is someone with deep technical knowledge of computer systems. Intent and authorization define the type:</p>
+    <ul>
+      <li><strong>White hat</strong> — ethical hacker; authorized to find vulnerabilities. Example: Bug bounty hunters on HackerOne, corporate penetration testers.</li>
+      <li><strong>Black hat</strong> — malicious; exploits systems for personal gain, espionage, or disruption. Example: REvil ransomware group.</li>
+      <li><strong>Grey hat</strong> — hacks without permission but typically reports findings without causing harm.</li>
+      <li><strong>Script kiddie</strong> — uses existing tools/exploits with no deep knowledge.</li>
+      <li><strong>Hacktivist</strong> — politically or socially motivated. Example: Anonymous (OpISIS), LulzSec.</li>
+      <li><strong>State-sponsored</strong> — nation-state backed; high resources, long-term targets. Example: Lazarus Group (North Korea), APT28/Fancy Bear (Russia).</li>
+      <li><strong>Insider threat</strong> — disgruntled or bribed employee with legitimate access. Most costly type of breach.</li>
+    </ul>
+    <p><strong>Hacking phases (ethical):</strong> Reconnaissance → Scanning → Gaining access → Maintaining access → Covering tracks.</p>
+    <div class="ex"><strong>Tools used:</strong> Nmap (scanning), Metasploit (exploitation), Burp Suite (web), Wireshark (packet analysis), Kali Linux (OS).</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#fffbeb;color:#b45309"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+    <div class="card-meta"><div class="card-title">Ransomware &amp; its impact</div><div class="card-sub">Encrypt-and-extort attacks</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p><strong>Ransomware</strong> encrypts a victim's files and demands payment (usually Bitcoin or Monero) for the decryption key. Modern variants also exfiltrate data and threaten to publish it — this is called <strong>double extortion</strong>.</p>
+    <p><strong>Attack chain:</strong> Phishing email → malicious attachment → payload execution → lateral movement → file encryption → ransom note.</p>
+    <p><strong>Impact on individuals:</strong> loss of personal files, photos, financial data; cost of ransom (no guarantee of recovery).</p>
+    <p><strong>Impact on organizations:</strong></p>
+    <ul>
+      <li>Operational shutdown — hospitals unable to access patient records.</li>
+      <li>Financial damage — average cost of a ransomware attack: $4.54M (IBM 2023).</li>
+      <li>National security risk — Critical infrastructure attacks.</li>
+      <li>Regulatory fines if personal data is breached.</li>
+      <li>Long-term reputational damage.</li>
+    </ul>
+    <div class="ex"><strong>Real cases:</strong> WannaCry 2017 — 150+ countries, NHS UK paralysed · NotPetya 2017 — $10B global damage · Colonial Pipeline 2021 — US fuel supply halted for 5 days · AIIMS Delhi 2022 — 40M patient records at risk.</div>
+    <p><strong>Prevention:</strong> 3-2-1 offline backups · email filtering · patch management · MFA · network segmentation · EDR · user training.</p>
+  </div>
+</div>
+
+<div class="card full" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#fce7f3;color:#be185d"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <div class="card-meta"><div class="card-title">Advanced Persistent Threats (APTs)</div><div class="card-sub">Long-term, stealthy, well-resourced attacks</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p>An <strong>APT</strong> is a prolonged, targeted cyberattack in which an adversary gains unauthorized access and remains undetected for months or years to steal data, conduct espionage, or cause strategic damage.</p>
+    <p><strong>Key characteristics:</strong></p>
+    <ul>
+      <li><strong>Long-term persistence</strong> — attackers stay inside networks for months to years.</li>
+      <li><strong>Highly targeted</strong> — specific organizations (government, defence, critical infrastructure).</li>
+      <li><strong>Stealthy</strong> — designed to avoid detection by security tools.</li>
+      <li><strong>Well-resourced</strong> — usually state-sponsored with large budgets and expert teams.</li>
+      <li><strong>Multi-phase</strong> — follows a kill chain: Reconnaissance → Weaponization → Delivery → Exploitation → Installation → C&amp;C → Exfiltration.</li>
+      <li><strong>Custom tools</strong> — use zero-day exploits and custom malware not detected by signatures.</li>
+      <li><strong>Living off the land</strong> — abuse legitimate tools (PowerShell, WMI) to avoid detection.</li>
+    </ul>
+    <div class="ex"><strong>Examples:</strong> Stuxnet — destroyed Iranian nuclear centrifuges over 2 years · APT28 (Fancy Bear) — Russian GRU, targeted DNC, NATO · Operation Aurora (2009) — attacked Google, Adobe · SolarWinds 2020 — 18,000+ organizations compromised via software update supply chain.</div>
+    <p><strong>Defence:</strong> threat intelligence feeds, network behavioural analysis, Zero Trust architecture, deception technology (honeypots), privileged access management.</p>
+  </div>
+</div>
+
+</div>
+
+<hr class="section-divider">
+
+<div class="mod-label" style="background:#ecfdf5;color:#065f46">
+  <svg viewBox="0 0 24 24"><path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.35C16.5 22.15 20 17.25 20 12V6L12 2z"/></svg>
+  Module II — The security environment
+</div>
+
+<div class="grid grid-3">
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#ecfdf5;color:#059669"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+    <div class="card-meta"><div class="card-title">Threats, vulnerabilities &amp; risks</div><div class="card-sub">Core risk framework</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p><strong>Threat</strong> — any potential event that can cause harm. Examples: hackers, natural disasters, disgruntled employees, hardware failure.</p>
+    <p><strong>Vulnerability</strong> — a weakness that can be exploited. Examples: unpatched software, weak passwords, misconfigured firewalls, lack of encryption, untrained staff.</p>
+    <p><strong>Risk</strong> — probability of a threat exploiting a vulnerability and its impact.</p>
+    <div class="ex">Risk = Threat × Vulnerability × Impact<br>Risk management: Avoid · Transfer · Mitigate · Accept</div>
+    <p><strong>Threat categories:</strong></p>
+    <ul>
+      <li><strong>Human</strong> — hackers, insiders, social engineers.</li>
+      <li><strong>Environmental</strong> — floods, fire, power cuts.</li>
+      <li><strong>Technical</strong> — hardware failure, software bugs, zero-days.</li>
+      <li><strong>Operational</strong> — misconfiguration, inadequate training.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#eff6ff;color:#2563eb"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg></div>
+    <div class="card-meta"><div class="card-title">Cryptography in cybersecurity</div><div class="card-sub">Encryption fundamentals</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p><strong>Cryptography</strong> uses mathematical algorithms to secure data. It ensures confidentiality, integrity, and authenticity.</p>
+    <ul>
+      <li><strong>Symmetric encryption</strong> — one shared key for encrypt/decrypt. Fast; used for bulk data. Example: AES-256, DES, 3DES.</li>
+      <li><strong>Asymmetric encryption</strong> — public key encrypts, private key decrypts. Used in key exchange, digital signatures. Example: RSA-2048, ECC, Diffie-Hellman.</li>
+      <li><strong>Hashing</strong> — one-way function; verifies integrity. Example: SHA-256, bcrypt (passwords), MD5 (deprecated).</li>
+      <li><strong>Digital signatures</strong> — proves authenticity and non-repudiation (e.g., DocuSign, code signing).</li>
+      <li><strong>PKI</strong> — Public Key Infrastructure; manages certificates (SSL/TLS on HTTPS).</li>
+    </ul>
+    <div class="ex"><strong>Applications:</strong> HTTPS · VPNs · WhatsApp end-to-end encryption · Bitcoin blockchain · Password storage (salted hashes).</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#f5f3ff;color:#6d28d9"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8 11h8M8 15h5"/></svg></div>
+    <div class="card-meta"><div class="card-title">Access control &amp; types</div><div class="card-sub">Who can access what, when</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p>Access control determines who can view, use, or modify resources in a computing environment.</p>
+    <ul>
+      <li><strong>DAC</strong> (Discretionary) — resource owner sets permissions. Example: Linux file permissions (chmod).</li>
+      <li><strong>MAC</strong> (Mandatory) — system-enforced labels (Top Secret, Confidential). Example: military systems, SELinux.</li>
+      <li><strong>RBAC</strong> (Role-Based) — permissions tied to job roles. Example: HR sees payroll, developers see code repos.</li>
+      <li><strong>ABAC</strong> (Attribute-Based) — uses multiple attributes (role + location + time). Most granular.</li>
+      <li><strong>Rule-Based</strong> — access defined by system rules (e.g., firewall ACLs).</li>
+    </ul>
+    <p><strong>Key principles:</strong> Least Privilege · Need-to-Know · Separation of Duties · Defence-in-Depth.</p>
+    <p><strong>Authentication methods:</strong> password, MFA, biometrics, smart cards, certificate-based.</p>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#fff1f2;color:#e11d48"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+    <div class="card-meta"><div class="card-title">Why cybersecurity matters</div><div class="card-sub">Individuals &amp; organizations</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p><strong>For individuals:</strong> protects personal data, financial accounts, privacy, digital identity, and physical safety (smart home attacks).</p>
+    <p><strong>For organizations:</strong></p>
+    <ul>
+      <li>Protects intellectual property, trade secrets, customer data.</li>
+      <li>Ensures regulatory compliance (GDPR, IT Act 2000, PCI-DSS).</li>
+      <li>Maintains business continuity and operational availability.</li>
+      <li>Protects brand reputation and customer trust.</li>
+      <li>Prevents financial losses — global cybercrime cost $8 trillion in 2023 (Cybersecurity Ventures).</li>
+    </ul>
+    <p><strong>For nations:</strong> critical infrastructure protection (power grids, water systems, financial systems, defence networks).</p>
+    <div class="ex"><strong>Statistic:</strong> A cyberattack occurs every 39 seconds on average globally. 95% of breaches involve human error.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#ecfdf5;color:#059669"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+    <div class="card-meta"><div class="card-title">State of security &amp; emerging threats</div><div class="card-sub">Current threat landscape</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p><strong>Current threat landscape:</strong></p>
+    <ul>
+      <li>Ransomware-as-a-Service (RaaS) — criminal groups rent ransomware kits.</li>
+      <li>Supply chain attacks — targeting software vendors to reach downstream organizations.</li>
+      <li>AI-generated phishing — LLMs write flawless, personalized phishing emails at scale.</li>
+      <li>Deepfakes — audio/video manipulation for fraud and disinformation.</li>
+      <li>IoT vulnerabilities — billions of poorly secured connected devices.</li>
+      <li>Cloud misconfigurations — #1 cloud breach cause.</li>
+      <li>Quantum computing threat — may break RSA/ECC encryption within a decade.</li>
+    </ul>
+    <p><strong>Emerging defences:</strong> Post-quantum cryptography (NIST PQC standards) · AI-powered threat detection · Zero Trust · XDR (Extended Detection and Response).</p>
+  </div>
+</div>
+
+</div>
+
+<hr class="section-divider">
+
+<div class="mod-label" style="background:#f5f3ff;color:#5b21b6">
+  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+  Module III — Principles of cybersecurity
+</div>
+
+<div class="grid grid-3">
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#f5f3ff;color:#6d28d9"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg></div>
+    <div class="card-meta"><div class="card-title">CompSec vs InfoSec vs IA</div><div class="card-sub">Three overlapping disciplines</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p><strong>Computer Security</strong> — protects hardware, software, and data from physical and digital threats. Focused on system-level protection (OS hardening, firewall, antivirus).</p>
+    <p><strong>Information Security (InfoSec)</strong> — protects information in all forms (digital, physical, verbal) using the CIA Triad. Broader than computer security.</p>
+    <p><strong>Information Assurance (IA)</strong> — the broadest: ensures systems are trusted, available, and reliable for operational missions. Includes risk management, policy, compliance, disaster recovery, and legal aspects.</p>
+    <div class="ex">Hierarchy: Computer Security ⊂ Information Security ⊂ Information Assurance<br>IA is concerned with the mission; InfoSec is concerned with the data; CompSec is concerned with the machine.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#fce7f3;color:#be185d"><svg viewBox="0 0 24 24"><polygon points="12 2 14.4 9.2 22 9.2 15.8 13.8 18.2 21 12 16.4 5.8 21 8.2 13.8 2 9.2 9.6 9.2 12 2"/></svg></div>
+    <div class="card-meta"><div class="card-title">Parkerian Hexad</div><div class="card-sub">6-element security model</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p>Proposed by <strong>Donn B. Parker</strong> (SRI International). Extends the CIA Triad with three additional elements that CIA misses:</p>
+    <ul>
+      <li><strong>Confidentiality</strong> — only authorized parties can access information.</li>
+      <li><strong>Integrity</strong> — data is accurate and complete, unaltered.</li>
+      <li><strong>Availability</strong> — systems accessible to authorized users when needed.</li>
+      <li><strong>Possession / Control</strong> — physical custody of data. A stolen unencrypted laptop violates possession even if confidentiality holds.</li>
+      <li><strong>Authenticity</strong> — information genuinely comes from the claimed source (verified via digital signatures, certificates).</li>
+      <li><strong>Utility</strong> — information must be in a usable form. Encrypted data without the decryption key has zero utility, even though it's confidential.</li>
+    </ul>
+    <div class="ex"><strong>Why it matters:</strong> CIA Triad alone can't distinguish between a ransomware attack (utility violation) and a data theft (confidentiality violation) — Hexad can.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#ecfdf5;color:#059669"><svg viewBox="0 0 24 24"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg></div>
+    <div class="card-meta"><div class="card-title">Star model of cybersecurity</div><div class="card-sub">Five-point holistic framework</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p>The Star Model asserts that cybersecurity is effective only when all five points are equally strong — weakness in any one point compromises the whole system.</p>
+    <ul>
+      <li><strong>Policy</strong> — security rules, acceptable use policies, standards, guidelines.</li>
+      <li><strong>Technology</strong> — firewalls, IDS/IPS, encryption, SIEM, EDR.</li>
+      <li><strong>People</strong> — training, awareness, security culture, accountability.</li>
+      <li><strong>Process</strong> — incident response, change management, SDLC, audit trails.</li>
+      <li><strong>Governance</strong> — oversight, compliance, risk management, board accountability.</li>
+    </ul>
+    <div class="ex"><strong>Example failure:</strong> Excellent technology (firewalls, MFA) but no user training (people) = phishing succeeds. The star is broken at one point.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#eff6ff;color:#2563eb"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+    <div class="card-meta"><div class="card-title">Components of the computing environment</div><div class="card-sub">Hardware, software, data, people, procedures</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p>The computing environment has five core components that must all be secured:</p>
+    <ul>
+      <li><strong>Hardware</strong> — physical devices: servers, routers, endpoints. Threats: theft, tampering, hardware keyloggers.</li>
+      <li><strong>Software</strong> — OS, applications, firmware. Threats: malware, bugs, unpatched vulnerabilities.</li>
+      <li><strong>Data</strong> — the primary asset to protect. Threats: theft, corruption, unauthorized access, deletion.</li>
+      <li><strong>People</strong> — users, admins, developers. The weakest link; social engineering targets humans.</li>
+      <li><strong>Procedures</strong> — policies, workflows, and processes governing system use. Threats: policy gaps, non-compliance.</li>
+    </ul>
+    <div class="ex"><strong>Security approach:</strong> Each component needs its own controls — physical security for hardware, patch management for software, encryption for data, training for people, audits for procedures.</div>
+  </div>
+</div>
+
+</div>
+
+<hr class="section-divider">
+
+<div class="mod-label" style="background:#fffbeb;color:#92400e">
+  <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+  Module IV — Organizational implications
+</div>
+
+<div class="grid grid-2">
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#fffbeb;color:#b45309"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+    <div class="card-meta"><div class="card-title">Organizational internet usage &amp; privacy policy</div><div class="card-sub">Acceptable use governance</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p>An <strong>Internet Usage Policy (IUP)</strong> governs how employees use organizational internet resources, reducing legal liability and security exposure.</p>
+    <p><strong>IUP covers:</strong> permitted and prohibited websites, personal use limits, social media guidelines, bandwidth usage, VPN requirements for remote work, monitoring disclosures.</p>
+    <p><strong>Privacy issues in organizations:</strong></p>
+    <ul>
+      <li>Employee monitoring (emails, keystrokes, CCTV, screen capture) — legal and ethical boundaries.</li>
+      <li>Customer data collection and consent management.</li>
+      <li>Third-party data sharing with vendors, advertisers.</li>
+      <li>Cross-border data transfers and data residency laws.</li>
+      <li>Cloud storage privacy — who has access to data on the provider's side?</li>
+      <li>BYOD (Bring Your Own Device) — mixing personal and corporate data.</li>
+    </ul>
+    <div class="ex"><strong>Key regulations:</strong> GDPR (EU) · India PDPB/DPDP Act 2023 · HIPAA (health) · PCI-DSS (payment) · IT Act 2000 (India).</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#fef2f2;color:#dc2626"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+    <div class="card-meta"><div class="card-title">Incident handling</div><div class="card-sub">NIST IR lifecycle</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p><strong>Incident handling</strong> is the structured process of detecting, containing, and recovering from security incidents, minimizing damage and recovery time.</p>
+    <p><strong>Importance:</strong> reduces financial loss, limits data exposure, satisfies regulatory breach notification requirements, and builds organizational resilience.</p>
+    <p><strong>NIST IR phases (SP 800-61):</strong></p>
+    <ul>
+      <li><strong>Preparation</strong> — policies, IRP, CSIRT team, tools, training drills.</li>
+      <li><strong>Detection &amp; Analysis</strong> — SIEM alerts, log review, severity classification.</li>
+      <li><strong>Containment</strong> — short-term (isolate affected system) + long-term (patch, rebuild).</li>
+      <li><strong>Eradication</strong> — remove malware, close entry point, verify clean state.</li>
+      <li><strong>Recovery</strong> — restore from clean backups, monitor closely post-restoration.</li>
+      <li><strong>Post-Incident Review</strong> — root cause analysis, lessons learned, update IRP.</li>
+    </ul>
+    <div class="ex"><strong>GDPR requirement:</strong> data breaches must be reported to supervisory authority within 72 hours of discovery.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#eff6ff;color:#2563eb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/></svg></div>
+    <div class="card-meta"><div class="card-title">Web threats &amp; social media risks</div><div class="card-sub">Online attack vectors</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p><strong>Web threats for organizations:</strong></p>
+    <ul>
+      <li>SQL injection, XSS, CSRF — application-layer attacks.</li>
+      <li>Drive-by downloads — visiting compromised sites.</li>
+      <li>Malvertising — malware delivered via ad networks.</li>
+      <li>Watering hole attacks — compromise sites frequently visited by targets.</li>
+      <li>Credential stuffing via exposed API endpoints.</li>
+    </ul>
+    <p><strong>Social media risks:</strong></p>
+    <ul>
+      <li>Brand impersonation — fake company profiles to deceive customers.</li>
+      <li>OSINT risk — employees inadvertently reveal sensitive info (office location, project names, org chart).</li>
+      <li>Phishing via LinkedIn DMs, Instagram DMs targeting employees.</li>
+      <li>Reputation damage — viral negative posts, fake reviews.</li>
+      <li>Legal liability — employee posts that violate confidentiality or regulations.</li>
+    </ul>
+    <div class="ex"><strong>Control:</strong> social media policy, staff training on OPSEC, brand monitoring tools (Google Alerts, Brandwatch).</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#ecfdf5;color:#059669"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M9 7h6M9 11h4"/></svg></div>
+    <div class="card-meta"><div class="card-title">Endpoint security</div><div class="card-sub">Securing every device entry point</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p><strong>Endpoint security</strong> protects all devices connecting to an organization's network — each is a potential attack vector.</p>
+    <p><strong>Threats to endpoints:</strong> malware, ransomware, phishing, USB-based attacks, lost/stolen devices.</p>
+    <p><strong>Controls:</strong></p>
+    <ul>
+      <li>EDR — Endpoint Detection &amp; Response: real-time threat monitoring and automated response.</li>
+      <li>MDM — Mobile Device Management: enforce policies on mobile devices (PIN lock, remote wipe).</li>
+      <li>Full-disk encryption — BitLocker (Windows), FileVault (Mac).</li>
+      <li>Host-based firewall and application allow-listing.</li>
+      <li>Patch management — automated updates and vulnerability scanning.</li>
+      <li>NAC — Network Access Control: only compliant devices can connect.</li>
+    </ul>
+    <p><strong>BYOD challenges:</strong> separating personal and corporate data, enforcing security policies on personal devices, containerization (e.g., Samsung Knox).</p>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#f5f3ff;color:#6d28d9"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+    <div class="card-meta"><div class="card-title">Social computing challenges</div><div class="card-sub">Collaboration platform risks</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p><strong>Social computing</strong> — use of collaborative tools (wikis, forums, social networks, instant messaging) within and outside organizations.</p>
+    <p><strong>Challenges:</strong></p>
+    <ul>
+      <li>Data leakage — sensitive information posted on collaboration platforms.</li>
+      <li>Shadow IT — employees using unauthorized tools (personal Google Drive, Telegram) for work.</li>
+      <li>Access control — external collaborators with excessive permissions.</li>
+      <li>Malware spread — malicious files shared via Slack, Teams, WhatsApp.</li>
+      <li>Regulatory compliance — GDPR compliance for data stored on third-party platforms.</li>
+      <li>Intellectual property theft — confidential data shared beyond organizational boundary.</li>
+    </ul>
+    <div class="ex"><strong>Controls:</strong> DLP (Data Loss Prevention) tools · approved platform lists · content inspection · employee training on classification.</div>
+  </div>
+</div>
+
+</div>
+
+<hr class="section-divider">
+
+<div class="mod-label" style="background:#fff1f2;color:#e11d48">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+  Module V — Cybersecurity management
+</div>
+
+<div class="grid grid-2">
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#fff1f2;color:#e11d48"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+    <div class="card-meta"><div class="card-title">System Security Plan (SSP)</div><div class="card-sub">Formal security documentation</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p>An <strong>SSP</strong> formally documents the security requirements of an information system and the controls in place or planned to meet them (per NIST SP 800-18).</p>
+    <p><strong>Key components:</strong></p>
+    <ul>
+      <li>System identification — name, owner, purpose, operational status.</li>
+      <li>System categorization — data sensitivity classification (low/moderate/high).</li>
+      <li>System boundary — what is and isn't included in scope.</li>
+      <li>Interconnections — other systems this system connects to.</li>
+      <li>Security controls — technical (encryption, MFA), operational (training, backups), management (risk assessment, policy).</li>
+      <li>Roles and responsibilities — ISSO, ISSM, CISO.</li>
+      <li>Authorization details — ATO (Authority to Operate) date, authorizing official.</li>
+    </ul>
+    <div class="ex"><strong>Mandatory for:</strong> US federal systems (FISMA compliance). Best practice globally as part of ISO 27001 ISMS.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#ecfdf5;color:#059669"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+    <div class="card-meta"><div class="card-title">Security governance &amp; roles</div><div class="card-sub">Accountability and oversight</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p><strong>Security governance</strong> is the framework of policies, accountabilities, and processes by which an organization directs and controls cybersecurity strategy.</p>
+    <p><strong>Key roles:</strong></p>
+    <ul>
+      <li><strong>CISO</strong> — owns overall security strategy, reports to CEO/board.</li>
+      <li><strong>CIO</strong> — technology leadership; aligns IT with business.</li>
+      <li><strong>DPO</strong> — Data Protection Officer; required under GDPR.</li>
+      <li><strong>ISO</strong> — Information Security Officer; day-to-day security management.</li>
+      <li><strong>SOC Analyst</strong> — monitors alerts, investigates incidents (L1/L2/L3).</li>
+      <li><strong>Penetration Tester</strong> — simulates attacks to find vulnerabilities.</li>
+      <li><strong>Security Auditor</strong> — assesses compliance with policy and regulation.</li>
+      <li><strong>Risk Manager</strong> — identifies, quantifies, and prioritizes security risks.</li>
+    </ul>
+    <p><strong>Governance frameworks:</strong> COBIT 5 · ISO 27014 · NIST CSF · ITIL 4.</p>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#f5f3ff;color:#6d28d9"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
+    <div class="card-meta"><div class="card-title">Information security lifecycle</div><div class="card-sub">NIST CSF: Identify → Protect → Detect → Respond → Recover</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p>The lifecycle is <strong>continuous and iterative</strong> — not a one-time project. Aligns with the NIST Cybersecurity Framework (CSF v2.0).</p>
+    <ul>
+      <li><strong>Identify</strong> — asset inventory, risk assessment, threat modelling, data classification.</li>
+      <li><strong>Protect</strong> — access control, encryption, training, patching, security architecture.</li>
+      <li><strong>Detect</strong> — SIEM, IDS/IPS, log analysis, user behaviour analytics (UBA), threat hunting.</li>
+      <li><strong>Respond</strong> — incident response plan (IRP), CSIRT activation, containment, communication.</li>
+      <li><strong>Recover</strong> — BCP/DRP execution, restore from backup, post-incident review, improvements.</li>
+    </ul>
+    <p><strong>Why continuous?</strong> Threats evolve daily; new vulnerabilities emerge; business changes introduce new risks; regulations update.</p>
+    <div class="ex"><strong>CSF v2.0 addition (2024):</strong> Govern — a new sixth function covering organization-wide cybersecurity risk management strategy and policies.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="icon-chip" style="background:#eff6ff;color:#2563eb"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+    <div class="card-meta"><div class="card-title">Strategic planning &amp; security strategy</div><div class="card-sub">Aligning security with business</div></div>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="card-body">
+    <p>A <strong>security strategy</strong> is a long-term plan that aligns cybersecurity objectives with organizational business goals and risk tolerance.</p>
+    <p><strong>Components:</strong></p>
+    <ul>
+      <li>Current state assessment (security posture audit).</li>
+      <li>Risk appetite definition (what level of risk is acceptable?).</li>
+      <li>Target security state (desired maturity level).</li>
+      <li>Roadmap — prioritized initiatives over 1–3 years.</li>
+      <li>Resource plan — budget, headcount, technology investment.</li>
+      <li>KPIs and metrics — MTTD, MTTR, number of incidents, patch coverage.</li>
+    </ul>
+    <p><strong>Frameworks used:</strong> NIST CSF · ISO 27001 · CIS Controls v8 · CMMC (defence contractors).</p>
+    <div class="ex"><strong>Key metric:</strong> MTTD (Mean Time to Detect) — how long before a breach is noticed; MTTR (Mean Time to Respond) — how fast containment occurs. Industry average MTTD: 197 days (IBM 2023).</div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<div class="panel" id="p-qa">
+<p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">Click any question to expand a full model answer structured for maximum marks. Use the <strong>Analyze → Example → Recommend</strong> pattern throughout.</p>
+<div class="qa-wrap">
+
+<div class="qa">
+  <div class="qa-head" onclick="tqa(this)">
+    <span class="qnum">Q1</span>
+    <span class="qtxt">Analyze how phishing and malware attacks affect individuals and organizations. Suggest preventive measures. <span class="mpill">16 marks</span></span>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="qa-body">
+    <p><strong>Introduction:</strong> Phishing exploits human psychology through deceptive communications, while malware uses malicious software to compromise systems. Together they form the most common threat pair in cybersecurity, responsible for the majority of data breaches globally.</p>
+    <p><strong>Impact on individuals:</strong></p>
+    <ul>
+      <li><strong>Financial loss</strong> — stolen banking credentials lead to unauthorized transactions. FBI IC3 reported $10.3B in losses from phishing and related scams in 2022.</li>
+      <li><strong>Identity theft</strong> — harvested PII used to open fraudulent accounts, take loans, or commit crimes in the victim's name.</li>
+      <li><strong>Privacy breach</strong> — spyware and keyloggers capture private messages, photos, passwords.</li>
+      <li><strong>Ransomware</strong> — personal files (family photos, tax records) encrypted; emotional distress beyond financial cost.</li>
+      <li><strong>Loss of control</strong> — device recruited into a botnet without the user's knowledge.</li>
+    </ul>
+    <p><strong>Impact on organizations:</strong></p>
+    <ul>
+      <li><strong>Operational disruption</strong> — WannaCry (2017) shut down NHS hospitals, operations cancelled, patient care disrupted.</li>
+      <li><strong>Data breach</strong> — customer PII, IP, financial records exfiltrated and sold on dark web.</li>
+      <li><strong>Financial damage</strong> — IBM Security 2023: average breach cost $4.45M; ransomware attacks average $5.13M.</li>
+      <li><strong>Regulatory fines</strong> — GDPR: up to €20M or 4% of global annual turnover for data breaches.</li>
+      <li><strong>Reputational damage</strong> — erosion of customer trust leading to long-term revenue loss.</li>
+      <li><strong>Legal liability</strong> — class-action lawsuits from affected customers.</li>
+    </ul>
+    <p><strong>Preventive measures — technical:</strong></p>
+    <ul>
+      <li>MFA on all accounts — makes stolen passwords alone insufficient.</li>
+      <li>Email security gateways (anti-phishing, DMARC/DKIM/SPF email authentication).</li>
+      <li>EDR tools for real-time malware detection and automated isolation.</li>
+      <li>Network segmentation — limits lateral movement if one machine is compromised.</li>
+      <li>3-2-1 backup strategy — 3 copies, 2 media types, 1 offsite — for ransomware recovery.</li>
+    </ul>
+    <p><strong>Preventive measures — administrative:</strong></p>
+    <ul>
+      <li>Regular security awareness training and simulated phishing campaigns.</li>
+      <li>Incident response plan with clear escalation paths.</li>
+      <li>Acceptable use policy and internet filtering.</li>
+      <li>Vendor risk assessments — third parties are a common phishing entry point.</li>
+    </ul>
+    <p><strong>Conclusion:</strong> No single control eliminates phishing or malware risk. A layered defence — combining technology, trained people, and enforced policy — is the only effective approach.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qa-head" onclick="tqa(this)">
+    <span class="qnum">Q2</span>
+    <span class="qtxt">A company suffers a data breach due to weak passwords and poor access control. Analyze causes and explain how security policies prevent such incidents. <span class="mpill">16 marks</span></span>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="qa-body">
+    <p><strong>Introduction:</strong> This scenario illustrates how fundamental control failures — weak authentication and excessive access — can lead to severe data breaches. These are preventable with proper security policy and enforcement.</p>
+    <p><strong>Root cause analysis — technical failures:</strong></p>
+    <ul>
+      <li><strong>Weak passwords</strong> — easily guessed or brute-forced. "12345" cracked in under 1 second by modern tools.</li>
+      <li><strong>Credential reuse</strong> — same password across multiple systems; one breach exposes all.</li>
+      <li><strong>No MFA</strong> — stolen credentials alone grant complete access.</li>
+      <li><strong>Excessive privileges</strong> — employees have access to more data than their role requires (violation of least privilege).</li>
+      <li><strong>No account lockout</strong> — unlimited brute-force attempts allowed.</li>
+      <li><strong>Stale accounts</strong> — former employees' accounts not disabled (orphaned accounts).</li>
+    </ul>
+    <p><strong>Root cause analysis — organizational failures:</strong></p>
+    <ul>
+      <li>No password policy in place or not enforced.</li>
+      <li>No periodic access reviews.</li>
+      <li>No audit logging — breach went undetected.</li>
+      <li>Lack of security culture and staff training.</li>
+    </ul>
+    <p><strong>How security policies prevent this:</strong></p>
+    <ul>
+      <li><strong>Password policy</strong> — minimum 12 characters, complexity requirements (uppercase, number, symbol), 90-day rotation, no reuse of last 12 passwords, account lockout after 5 failed attempts.</li>
+      <li><strong>MFA policy</strong> — mandatory for all systems, especially admin and remote access.</li>
+      <li><strong>Access control policy (RBAC)</strong> — access granted based on job role only; quarterly review and revocation.</li>
+      <li><strong>Leavers policy</strong> — account disabled within 24 hours of an employee's departure.</li>
+      <li><strong>Privileged Access Management (PAM)</strong> — just-in-time admin access, session recording, minimal standing privilege.</li>
+      <li><strong>Audit and monitoring policy</strong> — SIEM alerts on failed logins, off-hours access, privilege escalation attempts.</li>
+      <li><strong>Incident response policy</strong> — breach notification procedure, GDPR 72-hour reporting window.</li>
+    </ul>
+    <p><strong>Conclusion:</strong> Security policies convert best-practice knowledge into enforceable organizational obligations. Without them, even aware employees may not consistently apply controls. Policies, consistently enforced and regularly reviewed, are the backbone of access security.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qa-head" onclick="tqa(this)">
+    <span class="qnum">Q3</span>
+    <span class="qtxt">Analyze the importance of the CIA Triad in protecting organizational data and online services. <span class="mpill">16 marks</span></span>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="qa-body">
+    <p><strong>Introduction:</strong> The CIA Triad — Confidentiality, Integrity, and Availability — is the foundational model of information security. Every security control, policy, and architecture decision maps back to protecting one or more of these three properties.</p>
+    <p><strong>1. Confidentiality</strong> — ensures information is accessible only to authorized parties.</p>
+    <ul>
+      <li>Threats: eavesdropping, man-in-the-middle, data leakage, insider theft, phishing.</li>
+      <li>Controls: encryption at rest (AES-256) and in transit (TLS 1.3), access control (RBAC), data masking, DLP, NDAs.</li>
+      <li>Example: Aadhaar data breach 2018 — 1.1B Indian citizens' biometric data exposed due to inadequate confidentiality controls.</li>
+    </ul>
+    <p><strong>2. Integrity</strong> — ensures data is accurate, complete, and has not been tampered with.</p>
+    <ul>
+      <li>Threats: man-in-the-middle modification, SQL injection, unauthorized data alteration, ransomware corruption.</li>
+      <li>Controls: cryptographic hashing (SHA-256), digital signatures, checksums, version control, input validation, WAF.</li>
+      <li>Example: Stuxnet altered PLC parameters in Iranian centrifuges — an integrity attack with physical consequences.</li>
+    </ul>
+    <p><strong>3. Availability</strong> — ensures systems and data are accessible to authorized users when needed.</p>
+    <ul>
+      <li>Threats: DDoS attacks, ransomware lockout, hardware failure, power outages, natural disasters.</li>
+      <li>Controls: redundancy, load balancing, anti-DDoS (Cloudflare), UPS, BCP/DRP, SLAs.</li>
+      <li>Example: AWS us-east-1 outage (2021) took down thousands of websites — availability failure at hyperscale.</li>
+    </ul>
+    <p><strong>Balancing the triad — trade-offs:</strong></p>
+    <ul>
+      <li>High encryption (Confidentiality) may reduce performance (Availability).</li>
+      <li>Open data sharing (Availability) increases confidentiality risk.</li>
+      <li>Strict access control (Confidentiality) may create friction for legitimate users (Availability).</li>
+    </ul>
+    <p><strong>Extension — Parkerian Hexad:</strong> Modern security also requires Authenticity (proof of origin), Possession (custody), and Utility (usability) — addressing gaps the CIA Triad alone cannot.</p>
+    <p><strong>Conclusion:</strong> The CIA Triad is not merely theoretical — it is the lens through which every security incident is analysed and every control is justified. Organizations that systematically measure all three properties achieve significantly better security outcomes.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qa-head" onclick="tqa(this)">
+    <span class="qnum">Q4</span>
+    <span class="qtxt">A company using cloud computing faces privacy and security issues. Analyze organizational challenges and suggest solutions. <span class="mpill">16 marks</span></span>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="qa-body">
+    <p><strong>Introduction:</strong> Cloud computing delivers scalability, cost efficiency, and agility — but introduces unique security and privacy challenges because organizations surrender physical control of their infrastructure to a third party.</p>
+    <p><strong>Cloud security challenges:</strong></p>
+    <ul>
+      <li><strong>Misconfiguration</strong> — #1 cloud breach cause. Improperly set S3 buckets, open security groups, exposed APIs. Example: Capital One breach 2019 — misconfigured WAF exposed 100M+ records.</li>
+      <li><strong>Shared responsibility confusion</strong> — most organizations misunderstand the model: the cloud provider secures the cloud infrastructure; the customer secures what they put in the cloud (data, apps, IAM).</li>
+      <li><strong>Insider threat at the provider</strong> — cloud staff may have access to customer data.</li>
+      <li><strong>API vulnerabilities</strong> — cloud services are API-driven; exposed or poorly authenticated APIs are a major risk.</li>
+      <li><strong>Vendor lock-in</strong> — dependency on one provider creates availability risk if the provider has an outage.</li>
+      <li><strong>Shadow IT</strong> — employees spin up cloud resources without IT approval, outside security controls.</li>
+    </ul>
+    <p><strong>Privacy challenges:</strong></p>
+    <ul>
+      <li>Data sovereignty — data stored in foreign data centres subject to foreign laws (US CLOUD Act, China Cybersecurity Law).</li>
+      <li>GDPR compliance — transferring EU citizen data outside the EU requires legal mechanisms (Standard Contractual Clauses).</li>
+      <li>Data subject rights — right to erasure difficult to enforce when data is on a shared multi-tenant cloud.</li>
+      <li>Third-party data processing — cloud providers often sub-process data via their own vendors.</li>
+    </ul>
+    <p><strong>Solutions — technical:</strong></p>
+    <ul>
+      <li>Encrypt all data at rest and in transit; use BYOK (Bring Your Own Key) for key independence from the provider.</li>
+      <li>Cloud Security Posture Management (CSPM) — automates detection of misconfigurations (tools: Prisma Cloud, AWS Security Hub).</li>
+      <li>Zero Trust Architecture — verify every access request; never trust based on network location.</li>
+      <li>CASB (Cloud Access Security Broker) — monitors and controls data moving to/from cloud applications.</li>
+      <li>Multi-cloud strategy — avoid single-provider dependency.</li>
+    </ul>
+    <p><strong>Solutions — administrative:</strong></p>
+    <ul>
+      <li>Document and enforce the shared responsibility model clearly.</li>
+      <li>Data Processing Agreements (DPA) with cloud providers including sub-processor lists.</li>
+      <li>Regular third-party security audits and penetration testing (cloud-scoped).</li>
+      <li>Cloud-specific incident response playbooks.</li>
+      <li>Staff training on cloud security configuration.</li>
+    </ul>
+    <p><strong>Conclusion:</strong> Cloud security demands a fundamental shift from perimeter-based security to identity and data-centric security. Success requires clear governance, technical controls, and continuous monitoring aligned with the shared responsibility model.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qa-head" onclick="tqa(this)">
+    <span class="qnum">Q5</span>
+    <span class="qtxt">Analyze the role of cybersecurity management and security governance in protecting modern organizations from cyber threats. <span class="mpill">16 marks</span></span>
+    <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="qa-body">
+    <p><strong>Introduction:</strong> Cybersecurity is no longer solely an IT department concern — it is a board-level business risk. Effective protection requires both systematic day-to-day management and strategic governance at the highest organizational levels.</p>
+    <p><strong>Cybersecurity management — core functions:</strong></p>
+    <ul>
+      <li><strong>Risk management</strong> — continuous identification, assessment, and treatment of risks. Uses frameworks like ISO 31000, NIST SP 800-30.</li>
+      <li><strong>Policy administration</strong> — develop, publish, enforce, and regularly review security policies.</li>
+      <li><strong>Asset management</strong> — maintain complete inventory (hardware, software, data assets). Cannot protect what you don't know exists.</li>
+      <li><strong>Vulnerability management</strong> — regular scanning (Nessus, Qualys), penetration testing, patch prioritization using CVSS scores.</li>
+      <li><strong>Incident management</strong> — NIST IR lifecycle; SOC operations; communication plans.</li>
+      <li><strong>Security awareness</strong> — training programmes, phishing simulations, culture-building.</li>
+      <li><strong>Third-party risk management</strong> — vendor assessments, supply chain security audits.</li>
+    </ul>
+    <p><strong>Security governance — strategic role:</strong></p>
+    <ul>
+      <li><strong>Strategic alignment</strong> — security strategy aligned to business goals and risk appetite.</li>
+      <li><strong>Board accountability</strong> — CISO reports to board; security metrics on board agenda quarterly.</li>
+      <li><strong>Regulatory compliance</strong> — ensures adherence to ISO 27001, NIST CSF, GDPR, PCI-DSS, IT Act.</li>
+      <li><strong>Resource allocation</strong> — justified security budget based on risk quantification (ALE = ARO × SLE).</li>
+      <li><strong>Performance measurement</strong> — KPIs: MTTD, MTTR, patch coverage %, security training completion rate.</li>
+    </ul>
+    <p><strong>Why both must work together:</strong></p>
+    <ul>
+      <li>Management without governance = excellent execution, wrong priorities.</li>
+      <li>Governance without management = good strategy, poor implementation.</li>
+      <li>Together = proactive defence, regulatory compliance, resilience, and a measurable security posture.</li>
+    </ul>
+    <p><strong>Case study — governance failure:</strong> Target's 2013 data breach (40M card records stolen) — third-party vendor risk not managed, board-level oversight absent, incident alerts ignored. Result: $162M in losses, CEO and CIO resigned.</p>
+    <p><strong>Frameworks:</strong> COBIT 2019 (governance) · ISO/IEC 27001 (management) · NIST CSF v2.0 (both) · ITIL 4 (service management).</p>
+    <p><strong>Conclusion:</strong> Organizations that treat cybersecurity as a governance priority, not just an IT task, consistently achieve stronger security outcomes, faster incident response, and lower breach costs. Governance sets the direction; management delivers the results.</p>
+  </div>
+</div>
+
+</div>
+</div>
+
+<div class="panel active" id="p-fc">
+<p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">Tap any card to flip and reveal the detailed definition. Scroll horizontally to view all terms.</p>
+
+<div class="fc-grid">
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge tb">Module I</span><span class="fc-term">Botnet</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:var(--primary-light)">
+      <span class="fc-def">A network of compromised "zombie" devices infected by malware, controlled remotely via a C&C server. Attackers use them en masse to launch DDoS attacks, send spam, or perform credential stuffing without the device owners' knowledge.</span>
+      <span class="fc-ex">Mirai (2016): Hijacked 600K+ IoT devices (cameras/routers) and took down Dyn DNS, crippling Twitter, Netflix, and Reddit.</span>
+    </div>
+  </div>
+</div>
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge tr">Module I</span><span class="fc-term">Ransomware</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:#fef2f2">
+      <span class="fc-def">Malicious software that encrypts victim files and demands payment for the decryption key. "Double extortion" occurs when attackers also steal the data and threaten to leak it publicly to force payment.</span>
+      <span class="fc-ex">WannaCry (2017) paralyzed the UK NHS and affected 150+ countries. Colonial Pipeline (2021) forced a multi-day US fuel halt.</span>
+    </div>
+  </div>
+</div>
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge ta">Module I</span><span class="fc-term">APT (Adv. Persistent Threat)</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:#fffbeb">
+      <span class="fc-def">A highly resourced, stealthy, and targeted cyberattack (usually state-sponsored) where an adversary gains unauthorized access and remains undetected inside a network for months or years to conduct espionage or sabotage.</span>
+      <span class="fc-ex">SolarWinds (2020): Attackers compromised a software update, giving them backdoors into 18,000+ orgs, including US government agencies.</span>
+    </div>
+  </div>
+</div>
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge tt">Module II</span><span class="fc-term">CIA Triad</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:#ecfdf5">
+      <span class="fc-def">The foundational model of InfoSec: <strong>Confidentiality</strong> (data is private), <strong>Integrity</strong> (data is accurate and unaltered), and <strong>Availability</strong> (data/systems are accessible to authorized users when needed).</span>
+      <span class="fc-ex">Controls: AES encryption ensures Confidentiality. SHA-256 hashing ensures Integrity. Redundant server backups ensure Availability.</span>
+    </div>
+  </div>
+</div>
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge tp">Module III</span><span class="fc-term">Parkerian Hexad</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:#f5f3ff">
+      <span class="fc-def">A 6-element model expanding the CIA triad. It adds <strong>Possession/Control</strong> (physical custody), <strong>Authenticity</strong> (verifiable origin), and <strong>Utility</strong> (data is in a usable format).</span>
+      <span class="fc-ex">Ransomware directly violates Utility (files are useless without a key), even if the data remains strictly Confidential.</span>
+    </div>
+  </div>
+</div>
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge tb">Module II</span><span class="fc-term">Zero Trust Architecture</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:var(--primary-light)">
+      <span class="fc-def">A security framework based on "Never trust, always verify." It assumes threats exist both inside and outside the network. Access is continuously authenticated and strictly limited based on identity, device posture, and context.</span>
+      <span class="fc-ex">Replaces traditional VPNs. Even if an attacker breaches the outer firewall, they cannot move laterally without continuous re-verification.</span>
+    </div>
+  </div>
+</div>
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge ta">Module IV</span><span class="fc-term">Incident Response (IR)</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:#fffbeb">
+      <span class="fc-def">The structured NIST SP 800-61 lifecycle for handling breaches. Phases: Preparation → Detection & Analysis → Containment (Short/Long term) → Eradication → Recovery → Post-Incident Review.</span>
+      <span class="fc-ex">Failure to contain rapidly increases costs. Target's 2013 breach cost $162M because they detected the alert but failed to respond/contain.</span>
+    </div>
+  </div>
+</div>
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge tc">Module V</span><span class="fc-term">NIST CSF (v2.0)</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:#fff1f2">
+      <span class="fc-def">The globally adopted Cybersecurity Framework detailing the security lifecycle. The six core functions are: Govern (new in v2.0), Identify, Protect, Detect, Respond, and Recover.</span>
+      <span class="fc-ex">"Govern" was added recently to emphasize that cybersecurity is a board-level strategic risk, not just an IT problem.</span>
+    </div>
+  </div>
+</div>
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge tr">Module I</span><span class="fc-term">Spear Phishing & Whaling</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:#fef2f2">
+      <span class="fc-def"><strong>Spear Phishing</strong> targets specific individuals using customized details (name, job title) to increase credibility. <strong>Whaling</strong> is a variant specifically aimed at high-profile executives (C-Suite) to steal top-tier credentials or authorize wire transfers.</span>
+      <span class="fc-ex">Business Email Compromise (BEC): An attacker spoofs the CEO's email to ask finance for an "urgent, confidential wire transfer."</span>
+    </div>
+  </div>
+</div>
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge tp">Module III</span><span class="fc-term">RBAC vs. ABAC</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:#f5f3ff">
+      <span class="fc-def"><strong>RBAC</strong> (Role-Based) grants access based strictly on an employee's job title (e.g., "HR Manager"). <strong>ABAC</strong> (Attribute-Based) is more granular, requiring multiple conditions (e.g., "HR Manager" AND "Location=HQ" AND "Time=9am-5pm").</span>
+      <span class="fc-ex">ABAC ensures that even if a developer role is compromised, the attacker can't download code if they are logging in from a foreign country at 3 AM.</span>
+    </div>
+  </div>
+</div>
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge tt">Module II</span><span class="fc-term">Quantitative Risk (ALE)</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:#ecfdf5">
+      <span class="fc-def">The formula to justify security budgets. <strong>ALE</strong> (Annualized Loss Expectancy) = <strong>SLE</strong> (Single Loss Expectancy - cost of one incident) × <strong>ARO</strong> (Annualized Rate of Occurrence - how often it happens per year).</span>
+      <span class="fc-ex">If a server crash costs $10k (SLE) and happens twice a year (ARO=2), the ALE is $20,k. Never spend $30k/year to protect a $20k risk.</span>
+    </div>
+  </div>
+</div>
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge tc">Module V</span><span class="fc-term">CISO</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:#fff1f2">
+      <span class="fc-def">Chief Information Security Officer. The executive responsible for aligning the organization's security strategy with business goals, managing risk, enforcing governance, and reporting directly to the Board of Directors.</span>
+      <span class="fc-ex">Unlike an IT Manager who focuses on system uptime, a CISO focuses on risk management, regulatory compliance (GDPR/HIPAA), and threat defense.</span>
+    </div>
+  </div>
+</div>
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge tb">Module IV</span><span class="fc-term">Shared Responsibility</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:var(--primary-light)">
+      <span class="fc-def">The fundamental rule of Cloud Security. The cloud provider (AWS/Azure) secures the physical infrastructure ("Security OF the Cloud"). The customer must secure their data, identities, and configurations ("Security IN the Cloud").</span>
+      <span class="fc-ex">Capital One Breach (2019): AWS infrastructure was fine, but Capital One misconfigured a firewall, exposing 100M+ customer records. The fault was the customer's.</span>
+    </div>
+  </div>
+</div>
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge ta">Module II</span><span class="fc-term">Symmetric vs Asymmetric</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:#fffbeb">
+      <span class="fc-def"><strong>Symmetric</strong> encryption (AES) uses one key to both lock and unlock data; it's extremely fast and used for bulk storage. <strong>Asymmetric</strong> (RSA) uses a Public key to lock and a Private key to unlock; it's slower and used for secure key exchanges.</span>
+      <span class="fc-ex">HTTPS uses both: Asymmetric encryption is used during the initial "handshake" to securely pass a Symmetric key, which is then used for the actual high-speed browsing session.</span>
+    </div>
+  </div>
+</div>
+
+<div class="fc" onclick="this.classList.toggle('flip')">
+  <div class="fc-inner">
+    <div class="fc-f"><span class="fc-badge tr">Module I</span><span class="fc-term">Fileless Malware</span><span class="fc-hint">tap to flip</span></div>
+    <div class="fc-b" style="background:#fef2f2">
+      <span class="fc-def">A type of malicious attack that doesn't rely on installing software on the victim's hard drive. It "lives off the land" by operating entirely in the system's RAM and abusing built-in, legitimate administrative tools (like PowerShell).</span>
+      <span class="fc-ex">It is notoriously difficult to detect because there is no malicious file signature for a standard antivirus scanner to find on the disk.</span>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<div class="panel" id="p-tips">
+<div class="tips-grid">
+
+<div class="tip">
+  <div class="tip-head" style="color:var(--primary)">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <h4>16-mark answer structure</h4>
+  </div>
+  <ul>
+    <li><strong>Introduction</strong> (2–3 lines) — define the topic and its relevance.</li>
+    <li><strong>Part A analysis</strong> (4–6 points) — with examples and data.</li>
+    <li><strong>Part B analysis</strong> (4–6 points) — impacts, causes, or types.</li>
+    <li><strong>Preventive measures / solutions</strong> (4–6 points, split technical + administrative).</li>
+    <li><strong>Conclusion</strong> (2 lines) — synthesis, not repetition.</li>
+    <li>Aim for 3.5–4 pages. Use subheadings for scanning by examiners.</li>
+  </ul>
+</div>
+
+<div class="tip">
+  <div class="tip-head" style="color:#b45309">
+    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <h4>High-value topics (most likely exam picks)</h4>
+  </div>
+  <ul>
+    <li>CIA Triad — appears in nearly every case study Q.</li>
+    <li>Phishing + malware — most common threat pair Q.</li>
+    <li>APTs — characteristics, kill chain, examples.</li>
+    <li>Incident response — NIST phases, must know all 6.</li>
+    <li>Parkerian Hexad — often paired with CIA in compare Qs.</li>
+    <li>Access control types — DAC, MAC, RBAC, ABAC.</li>
+    <li>Security governance roles — CISO, DPO, SOC.</li>
+    <li>NIST CSF lifecycle — all 6 functions (v2.0 adds Govern).</li>
+    <li>Ransomware impact — always ask for real examples.</li>
+  </ul>
+</div>
+
+<div class="tip">
+  <div class="tip-head" style="color:#059669">
+    <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <h4>Score-boosting techniques</h4>
+  </div>
+  <ul>
+    <li>Use real-world examples with years — WannaCry (2017), SolarWinds (2020), AIIMS Delhi (2022).</li>
+    <li>Cite frameworks by name — NIST CSF, ISO 27001, GDPR, COBIT, PCI-DSS.</li>
+    <li>Include quantitative data — "$4.45M average breach cost (IBM 2023)", "197 days average MTTD".</li>
+    <li>Use the formula: Risk = Threat × Vulnerability × Impact where relevant.</li>
+    <li>Split solutions into Technical and Administrative — examiners look for this structure.</li>
+    <li>Add a simple diagram (CIA Triad triangle, IR lifecycle) if time permits.</li>
+    <li>Connect legal/regulatory angle (GDPR, IT Act 2000) for case-study Qs.</li>
+  </ul>
+</div>
+
+<div class="tip">
+  <div class="tip-head" style="color:#6d28d9">
+    <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    <h4>Must-know acronyms</h4>
+  </div>
+  <ul>
+    <li>CIA — Confidentiality, Integrity, Availability</li>
+    <li>APT — Advanced Persistent Threat</li>
+    <li>SSP — System Security Plan</li>
+    <li>RBAC / DAC / MAC / ABAC — Access control types</li>
+    <li>CISO / DPO / SOC / ISSO — Security roles</li>
+    <li>IDS/IPS — Intrusion Detection/Prevention System</li>
+    <li>SIEM — Security Information & Event Management</li>
+    <li>EDR — Endpoint Detection & Response</li>
+    <li>MFA — Multi-Factor Authentication</li>
+    <li>BCP/DRP — Business Continuity / Disaster Recovery Plan</li>
+    <li>MTTD / MTTR — Mean Time to Detect / Respond</li>
+    <li>CSPM — Cloud Security Posture Management</li>
+  </ul>
+</div>
+
+<div class="tip">
+  <div class="tip-head" style="color:#e11d48">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <h4>Time management in exam</h4>
+  </div>
+  <ul>
+    <li>16-mark question: allocate 20–22 minutes maximum.</li>
+    <li>Spend 2 minutes writing a brief outline before you start.</li>
+    <li>Don't write more than 4 pages — quality and structure beat volume.</li>
+    <li>Case-study format: (1) identify the problem → (2) analyze causes → (3) recommend solutions.</li>
+    <li>If stuck, use CIA Triad or NIST IR lifecycle as a structure backbone.</li>
+    <li>Leave 5–10 minutes at end to check you've answered all parts of the question.</li>
+  </ul>
+</div>
+
+<div class="tip">
+  <div class="tip-head" style="color:#be185d">
+    <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+    <h4>Cross-module connections to exploit</h4>
+  </div>
+  <ul>
+    <li>Phishing → Access control failure → NIST IR response.</li>
+    <li>Malware/ransomware → CIA Triad violation → SSP control gaps.</li>
+    <li>APTs → Star Model weakness → Governance failure.</li>
+    <li>Cloud risks → Privacy policy → GDPR compliance.</li>
+    <li>Botnets → Availability (DDoS) → BCP/DRP activation.</li>
+    <li>Weak passwords → Parkerian Hexad (Possession/Control loss) → RBAC policy fix.</li>
+  </ul>
+</div>
+
+</div>
+
+<div class="prompt-strip">
+  <p><strong>Want a deeper dive on any topic?</strong> Use these to ask Claude directly.</p>
+  <div class="btn-row">
+    <button onclick="sendPrompt('Draw a diagram of the NIST Cybersecurity Framework v2.0 and explain all 6 functions')">NIST CSF diagram ↗</button>
+    <button onclick="sendPrompt('Explain all 6 elements of the Parkerian Hexad with a different real-world example for each')">Parkerian Hexad deep dive ↗</button>
+    <button onclick="sendPrompt('Walk me through the complete APT kill chain with the SolarWinds attack as an example')">APT kill chain ↗</button>
+    <button onclick="sendPrompt('Compare DAC, MAC, RBAC and ABAC access control models side by side with examples and use cases')">Access control compare ↗</button>
+    <button onclick="sendPrompt('Give me 5 more likely 16-mark exam questions from this cybersecurity syllabus with model answer outlines')">More exam Qs ↗</button>
+  </div>
+</div>
+</div>
+
+</div>
+
+<script>
+function sw(id){
+  const ids=['mod','qa','fc','tips'];
+  document.querySelectorAll('.tabrow button').forEach((b,i)=>b.classList.toggle('active',ids[i]===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p-'+id).classList.add('active');
+}
+function tog(card){card.classList.toggle('open')}
+function tqa(head){
+  const qa=head.closest('.qa');
+  const was=qa.classList.contains('open');
+  document.querySelectorAll('.qa').forEach(q=>q.classList.remove('open'));
+  if(!was) qa.classList.add('open');
+}
+</script>
+
+</body>
+</html>
